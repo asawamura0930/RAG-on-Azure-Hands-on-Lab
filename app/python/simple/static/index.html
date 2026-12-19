@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>うちの献立 | 1週間の献立づくり</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="うちの献立 ホーム">
+      <span class="brand-mark" aria-hidden="true">う</span>
+      <span>うちの献立</span>
+    </a>
+    <span class="topbar-note">家族に合わせた、1週間のごはん</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">MEAL PLANNER</p>
+      <h1>今日のごはん、<br class="mobile-break">一緒に考えよう。</h1>
+      <p class="intro-copy">
+        家族のことや食べられないものを教えてください。<br>
+        みんなに合わせた7日分の献立を提案します。
+      </p>
+      <div class="week-badge"><span aria-hidden="true">✦</span> 朝・昼・晩を7日分</div>
+    </section>
+
+    <div class="layout">
+      <form id="meal-form" class="form-card">
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>家族のこと</h2>
+            <p>年齢や体調など、献立づくりの参考にします。</p>
+          </div>
+        </div>
+
+        <div id="family-members" class="member-list"></div>
+        <button id="add-member" class="text-button" type="button">
+          <span aria-hidden="true">＋</span> 家族を追加
+        </button>
+
+        <div class="section-heading section-heading-spaced">
+          <span class="step-number">02</span>
+          <div>
+            <h2>食事の希望</h2>
+            <p>アレルギーや好みをできるだけ詳しく。</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>アレルギー・食べられないもの <span class="required">必須</span></span>
+          <textarea name="allergies" required rows="2"
+            placeholder="例：えび、そば、乳製品（ない場合は「なし」と入力）"></textarea>
+          <small>安全のため、ない場合も「なし」と入力してください。</small>
+        </label>
+        <label class="field">
+          <span>苦手な食材・避けたいもの <span class="optional">任意</span></span>
+          <input name="avoid_foods" type="text" placeholder="例：辛いもの、パクチー">
+        </label>
+        <label class="field">
+          <span>好きな料理・食事のスタイル <span class="optional">任意</span></span>
+          <input name="preferences" type="text" placeholder="例：和食多め、野菜をたくさん">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>予算の目安 <span class="optional">任意</span></span>
+            <input name="budget" type="text" placeholder="例：1日 3,000円">
+          </label>
+          <label class="field">
+            <span>調理時間 <span class="optional">任意</span></span>
+            <input name="cooking_time" type="text" placeholder="例：平日は30分以内">
+          </label>
+        </div>
+
+        <p class="privacy-note">
+          <span aria-hidden="true">ⓘ</span>
+          入力内容は献立の生成に使われます。名前など個人を特定する情報は入力しないでください。
+        </p>
+        <button id="submit-button" class="submit-button" type="submit">
+          <span>1週間の献立をつくる</span><span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <aside class="aside-card">
+        <div class="aside-icon" aria-hidden="true">🥬</div>
+        <h2>家族みんなに<br>ちょうどいい献立を。</h2>
+        <p>体調や食の好みに配慮しながら、毎日の食卓を考えます。</p>
+        <ul>
+          <li><span>✓</span> 朝・昼・晩の献立を7日分</li>
+          <li><span>✓</span> アレルギーや苦手な食材に配慮</li>
+          <li><span>✓</span> スマホからいつでもかんたん</li>
+        </ul>
+        <div class="aside-tip">
+          <span aria-hidden="true">💡</span>
+          <p>体調について気になることがある場合は、医師や管理栄養士にもご相談ください。</p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="results" class="results" aria-live="polite" aria-busy="false"></section>
+  </main>
+
+  <footer>
+    <p>うちの献立 <span>·</span> 毎日のごはんを、もっと気楽に。</p>
+  </footer>
+
+  <template id="member-template">
+    <fieldset class="member-card">
+      <legend class="sr-only">家族の情報</legend>
+      <div class="member-card-header">
+        <span class="member-label">家族 <span class="member-index"></span></span>
+        <button class="remove-member" type="button" aria-label="この家族を削除">削除</button>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span>呼び名 <span class="optional">任意</span></span>
+          <input class="member-name" type="text" maxlength="40" placeholder="例：おとな">
+        </label>
+        <label class="field">
+          <span>年齢・年代 <span class="optional">任意</span></span>
+          <input class="member-age" type="text" maxlength="30" placeholder="例：小学生、70代">
+        </label>
+      </div>
+      <label class="field">
+        <span>体調や食事での配慮 <span class="optional">任意</span></span>
+        <input class="member-health" type="text" maxlength="300"
+          placeholder="例：食欲が落ち気味、塩分を控えたい">
+      </label>
+    </fieldset>
+  </template>
+</body>
+</html>
